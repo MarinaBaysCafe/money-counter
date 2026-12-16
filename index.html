@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Counter | Marina Bay's Cafe</title>
+<meta name="theme-color" content="#1F6B78">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <img src="assets/logo.png" alt="" class="logo" width="48" height="48">
+  <div class="brand"><h1>Marina Bay's Cafe</h1><p>Money counter</p></div>
+  <button id="authBtn" class="ghost" type="button">Sign in with Google</button>
+</header>
+<p id="sync" class="sync" role="status">Saved on this device. Sign in with Google to sync across devices.</p>
+
+<main>
+  <section><h2>Bills</h2><div class="rows" id="bills"></div></section>
+  <section><h2>Coins</h2><div class="rows" id="coins"></div></section>
+
+  <section class="fields">
+    <h2>E-money and expenses</h2>
+    <label>E-money (GCash, Maya, bank)<input id="emoney" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+    <label>Expenses<input id="expense" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+    <label>Note (optional)<input id="note" maxlength="80" autocomplete="off" placeholder="Morning shift"></label>
+  </section>
+
+  <section class="sum">
+    <div><span>Cash</span><b id="tCash"></b></div>
+    <div><span>E-money</span><b id="tEm"></b></div>
+    <div><span>Expenses</span><b id="tEx"></b></div>
+    <div class="net"><span>Total (cash + E-money - expenses)</span><b id="tNet"></b></div>
+    <div class="actions">
+      <button id="saveBtn" type="button" class="primary">Save count</button>
+      <button id="clearBtn" type="button" class="ghost">Clear</button>
+    </div>
+  </section>
+
+  <section><h2>Saved counts</h2><ul id="history" class="history"></ul></section>
+</main>
+
+<div class="bar"><span>Total</span><strong id="barNet">₱0.00</strong></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
